@@ -2,14 +2,13 @@
 
 ## 1. Скачайте проект с GitHub
 
-Откройте на GitHub репозиторий комплекта «Обучение с подкреплением». Выберите один из способов скачивания.
+Выберите один из способов скачать комплект «Обучение с подкреплением». [Репозиторий на GitHub](https://github.com/ilichppshka/Reinforcement-learning-labs)
 
 - **ZIP.** Нажмите **Code → Download ZIP**, распакуйте архив и откройте папку, где лежат `setup.bat` и `requirements.txt`. [Инструкция GitHub](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-files-from-github#downloading-a-repositorys-files)
-- **Git.** Установите Git, затем скопируйте адрес репозитория в меню **Code → HTTPS**. Откройте PowerShell в папке, куда хотите скачать проект, и выполните команды ниже. [Git для Windows](https://git-scm.com/install/windows) · [Инструкция GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)
+- **Git.** Установите Git, откройте PowerShell в папке, куда хотите скачать проект, и выполните команды ниже. [Git для Windows](https://git-scm.com/install/windows) · [Инструкция GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)
 
 ```powershell
-$repoUrl = Read-Host "Вставьте HTTPS-адрес репозитория"
-git clone $repoUrl rl_student_package
+git clone https://github.com/ilichppshka/Reinforcement-learning-labs.git rl_student_package
 Set-Location rl_student_package
 ```
 
