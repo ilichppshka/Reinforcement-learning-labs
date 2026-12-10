@@ -1,0 +1,2 @@
+* text=auto eol=lf
+setup.bat -text whitespace=cr-at-eol
