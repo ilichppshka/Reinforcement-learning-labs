@@ -12,7 +12,7 @@ git clone https://github.com/ilichppshka/Reinforcement-learning-labs.git rl_stud
 Set-Location rl_student_package
 ```
 
-## 2. Установите зависимости в Windows
+## 2. Установите зависимости
 
 Установите Python 3.12 для Windows x86-64. Если нужен отдельный установщик, на странице Python 3.12.10 выберите **Windows installer (64-bit)**. [Загрузка Python](https://www.python.org/downloads/release/python-31210/#files)
 
@@ -24,14 +24,12 @@ Set-Location rl_student_package
 
 Скрипт создаст виртуальное окружение `.venv`, установит зависимости через зеркало PyPI GitVerse, проверит окружение и добавит ядро **RL course (CPU)**. Дождитесь сообщения `Setup complete`.
 
-Для Ubuntu и WSL2 команды установки приведены в [SETUP.md](SETUP.md#ubuntu--wsl2).
+В macOS, Linux и WSL2 установите Python 3.12, откройте терминал в папке проекта и выполните `bash setup.sh`. Подробности в [SETUP.md](SETUP.md).
+
+Для демонстрации найдите в конце вывода строки `PASS` для Pendulum, duel, pairs и waves. Установщик проверяет по одному действию PPO в каждом режиме арены.
 
 ## 3. Запустите JupyterLab
 
-В той же папке выполните команду запуска.
+В PowerShell выполните `.\.venv\Scripts\python.exe -m jupyterlab`. В macOS, Linux и WSL2 выполните `.venv/bin/python -m jupyterlab`.
 
-```powershell
-.\.venv\Scripts\python.exe -m jupyterlab
-```
-
-Откройте в браузере адрес, который появится в терминале. В JupyterLab откройте [01_intelligent_agents.ipynb](01_intelligent_agents.ipynb), выберите ядро **RL course (CPU)** и выполните ячейки сверху вниз. Затем так же запустите [02_reinforcement_learning.ipynb](02_reinforcement_learning.ipynb).
+Откройте в браузере адрес, который появится в терминале. В JupyterLab откройте [01_intelligent_agents.ipynb](01_intelligent_agents.ipynb), выберите ядро **RL course (CPU)** и выполните ячейки сверху вниз. Затем откройте [вторую работу](02_reinforcement_learning.ipynb) и [Gladiator RL Arena](03_gladiator_rl_arena.ipynb).

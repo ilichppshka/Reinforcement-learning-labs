@@ -35,7 +35,7 @@ if errorlevel 1 (
 
 rem Ignore pip settings that could add other package indexes.
 set "PIP_CONFIG_FILE=nul"
-"%VENV_PYTHON%" -I -m pip --isolated --disable-pip-version-check --timeout 60 install --index-url https://pypi-mirror.gitverse.ru/simple/ -r requirements.txt
+"%VENV_PYTHON%" -I -m pip --isolated --disable-pip-version-check --timeout 180 install --index-url https://pypi-mirror.gitverse.ru/simple/ -r requirements.txt
 if errorlevel 1 goto failed
 "%VENV_PYTHON%" -I -m pip --isolated check
 if errorlevel 1 goto failed

@@ -6,9 +6,27 @@
 
 Первичная установка требует интернета и места для Python, PyTorch и Jupyter. Команды выполняйте из распакованного каталога комплекта. В Colab для работ 01 и 02 достаточно загрузить нужный `.ipynb`. Для работы 03 распакуйте весь комплект, сохранив структуру папок.
 
-## Windows
+## Установка одной командой
 
-Установите Python 3.12 для Windows x86-64. Откройте PowerShell в распакованном каталоге комплекта и запустите скрипт.
+Скрипты создают `.venv` или повторно используют окружение Python 3.12. Они устанавливают пакеты из `requirements.txt` через [зеркало GitVerse](https://gitverse.ru/docs/artifactory/registry-mirrors/pypi-mirror/), проверяют зависимости и регистрируют ядро **RL course (CPU)** в этом окружении. Активация `.venv` не требуется.
+
+### macOS, Linux и WSL2
+
+Установите CPython 3.12 с модулем `venv`. В Ubuntu 24.04 для него может понадобиться `sudo apt install python3.12-venv`. В Linux на x86-64 установка PyTorch может дополнительно скачать крупные библиотеки NVIDIA. Для работы на CPU видеокарта не нужна.
+
+```bash
+bash setup.sh
+```
+
+После сообщения `Setup complete` запустите JupyterLab.
+
+```bash
+.venv/bin/python -m jupyterlab
+```
+
+### Windows
+
+Установите Python 3.12 для Windows x86-64. Откройте PowerShell в папке проекта и выполните команду.
 
 ```powershell
 .\setup.bat
@@ -16,32 +34,17 @@
 
 В командной строке `cmd` используйте `setup.bat`. Если в PowerShell разрешено выполнение `.ps1`, можно запустить `.\setup.ps1`.
 
-Скрипт создаёт `.venv` или использует уже созданное окружение, устанавливает пакеты из `requirements.txt`, проверяет зависимости и добавляет ядро **RL course (CPU)** в это окружение. Все пакеты, включая CPU-сборку PyTorch для Windows x86-64, скачиваются с зеркала PyPI. [Документация GitVerse](https://gitverse.ru/docs/artifactory/registry-mirrors/pypi-mirror/)
-
 После сообщения `Setup complete` запустите JupyterLab.
 
 ```powershell
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
-Активация окружения не требуется: все команды используют его Python напрямую.
+## Демонстрация без обучения
 
-## Ubuntu / WSL2
+В конце установки `check_setup.py` проверяет Pendulum и запускает PPO в режимах `duel`, `pairs` и `waves`. В каждом режиме агент получает наблюдение, выбирает действие и делает один шаг. Четыре строки `PASS` подтверждают успешную проверку.
 
-Нужны Python 3.12 и модуль `venv`. В Ubuntu 24.04 при отсутствии последнего установите его через `sudo apt install python3.12-venv`.
-
-```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pip check
-.venv/bin/python check_setup.py
-.venv/bin/python -m ipykernel install --user --name rl-course --display-name "RL course (CPU)"
-.venv/bin/python -m jupyterlab
-```
-
-Первая установка PyTorch отдельной командой выбирает сборку для CPU. После неё установка `requirements.txt` использует уже установленный PyTorch.
+Повторить только проверку можно без интернета. В macOS, Linux и WSL2 выполните `.venv/bin/python check_setup.py`, в Windows выполните `.\.venv\Scripts\python.exe check_setup.py`.
 
 ## Работа в JupyterLab
 
@@ -58,10 +61,8 @@ python3.12 -m venv .venv
 | `NameError` при запуске ячейки | Перезапустите ядро и выполните предыдущие ячейки по порядку |
 | Пакет установлен, но импорт не работает | Проверьте выбранное ядро; в ячейке `import sys; print(sys.executable)` должен показывать Python вашего окружения |
 | `pip check` сообщает конфликт | Создайте новое окружение по инструкции, не устанавливайте зависимости поверх случайного рабочего окружения |
-| Установка не может скачать библиотеку | Проверьте интернет и доступ к `pypi-mirror.gitverse.ru` в Windows или к PyPI и серверу CPU-сборок PyTorch в Ubuntu / WSL2 |
+| Установка не может скачать библиотеку | Проверьте интернет и доступ к `pypi-mirror.gitverse.ru` |
 | Colab просит перезапустить среду после установки | Перезапустите среду и снова выполните ячейки сверху вниз |
 | SAC считает медленно | Оставьте `device="cpu"`; сначала выполните исходный пример, затем запускайте эксперименты последовательно |
 | Награда в Pendulum отрицательная | Это штатное устройство среды; сравнивайте значения и физическое поведение |
 | Параметры Q-learning дают одинаковый итог | Сравните скорость обучения и разброс по seed; одинаковый результат допустим и требует объяснения |
-
-Инструкции для Windows и Colab включены для запуска студентами; фактическая проверка сборки выполнена на Linux/WSL. Состояние текущей сборки описывается преподавателю отдельно.

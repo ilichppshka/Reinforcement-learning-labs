@@ -8,7 +8,18 @@
 | [02. Обучение с подкреплением](02_reinforcement_learning.ipynb) | Возврат, дисконтирование, exploration/exploitation, Q-learning, reward hacking; идеи DQN и SAC; SAC на Pendulum | Контролируемые эксперименты с параметрами обучения |
 | [03. Gladiator RL Arena](03_gladiator_rl_arena.ipynb) | PPO, дуэль, парный бой и волны | Настройка награды и параметров PPO, сравнение поведения агента |
 
-## Быстрый старт: Google Colab
+## Локальный запуск за одну команду
+
+Установите Python 3.12 и выполните команду из папки проекта. Скрипт подготовит `.venv`, установит зависимости всех трёх работ через зеркало GitVerse и проверит работу PPO в каждом режиме арены.
+
+| Система | Установка и проверка | Запуск JupyterLab |
+|---|---|---|
+| macOS, Linux, WSL2 | `bash setup.sh` | `.venv/bin/python -m jupyterlab` |
+| Windows x86-64, PowerShell | `.\setup.bat` | `.\.venv\Scripts\python.exe -m jupyterlab` |
+
+После установки выберите в JupyterLab ядро **RL course (CPU)**. Подробности в [SETUP.md](SETUP.md).
+
+## Google Colab
 
 1. Откройте https://colab.research.google.com/ и загрузите `01_intelligent_agents.ipynb` через меню открытия notebook.
 2. Используйте обычную среду выполнения Python на CPU: GPU не требуется.
@@ -49,6 +60,7 @@ README.md
 PRESENT.md
 SETUP.md
 setup.bat
+setup.sh
 setup.ps1
 requirements.txt
 requirements-lab3.txt

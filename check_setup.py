@@ -2,6 +2,28 @@
 import importlib
 import importlib.metadata
 import sys
+from pathlib import Path
+
+
+def check_arena():
+    # Both installers use Python -I, which omits the script directory.
+    root = Path(__file__).resolve().parent
+    sys.path.insert(0, str(root))
+    from arena import GladiatorArenaEnv
+    from stable_baselines3 import PPO
+
+    for scenario in ("duel", "pairs", "waves"):
+        env = GladiatorArenaEnv(root / "configs" / "lab3" / f"{scenario}.yaml")
+        try:
+            obs, _ = env.reset(seed=123)
+            assert env.observation_space.contains(obs)
+            agent = PPO("MlpPolicy", env, device="cpu", seed=123)
+            action, _ = agent.predict(obs, deterministic=True)
+            obs, *_ = env.step(action)
+            assert env.observation_space.contains(obs)
+            print(f"PASS: Gladiator RL Arena / {scenario} / PPO reset, predict, step")
+        finally:
+            env.close()
 
 
 def main():
@@ -12,6 +34,8 @@ def main():
         "numpy": "numpy", "matplotlib": "matplotlib", "gymnasium": "gymnasium",
         "stable-baselines3": "stable_baselines3", "torch": "torch",
         "jupyterlab": "jupyterlab", "ipykernel": "ipykernel",
+        "pygame": "pygame", "PyYAML": "yaml",
+        "tensorboard": "tensorboard", "Pillow": "PIL",
     }
     failures = []
     for package, module in modules.items():
@@ -48,6 +72,7 @@ def main():
     finally:
         env.close()
     print("PASS: Pendulum reset/step, NumPy, PyTorch CPU, matplotlib.")
+    check_arena()
     print("GPU для этих лабораторных не требуется. Далее запустите JupyterLab.")
     return 0
 
