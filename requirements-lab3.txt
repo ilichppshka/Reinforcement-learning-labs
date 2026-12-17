@@ -1,0 +1,5 @@
+# Дополнительные зависимости Gladiator RL Arena
+pygame>=2.5,<3
+PyYAML>=6,<7
+tensorboard>=2.14,<3
+Pillow>=10,<13
